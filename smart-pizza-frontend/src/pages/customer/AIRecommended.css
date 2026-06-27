@@ -1,0 +1,122 @@
+.ai-page { padding: 40px 0 60px; }
+.ai-header {
+  display: flex; align-items: center; gap: 20px;
+  margin-bottom: 48px; flex-wrap: wrap;
+}
+.ai-header-icon {
+  width: 60px; height: 60px; flex-shrink: 0;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border-radius: var(--radius-lg);
+  display: grid; place-items: center;
+  color: #fff;
+}
+.ai-header > div { flex: 1; }
+.ai-header h1 { margin-bottom: 4px; }
+
+.ai-section { margin-bottom: 56px; }
+.ai-section > h2 { margin-bottom: 24px; }
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+.ai-card-skeleton {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.ai-card { cursor: default; }
+.ai-card-img {
+  position: relative; height: 180px;
+  background: #1a1a1a;
+  display: grid; place-items: center;
+  overflow: hidden; font-size: 4rem;
+}
+.ai-card-img img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.ai-reason-badge {
+  position: absolute; top: 10px; right: 10px;
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(124,58,237,0.85);
+  color: #fff; font-size: 0.7rem; font-weight: 700;
+  padding: 3px 10px; border-radius: var(--radius-full);
+}
+.ai-card-body { padding: 14px 16px; }
+.ai-card-body h4 { margin-bottom: 6px; }
+.ai-reason { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.5; }
+.ai-card-footer { display: flex; align-items: center; justify-content: space-between; }
+
+/* Combos */
+.combo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.combo-card {
+  background: linear-gradient(135deg, rgba(255,77,0,0.06) 0%, rgba(255,214,10,0.04) 100%);
+  border: 1px solid rgba(255,77,0,0.2);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  position: relative;
+}
+.combo-badge {
+  position: absolute; top: -10px; left: 20px;
+  background: var(--primary);
+  color: #fff; font-size: 0.72rem; font-weight: 800;
+  padding: 4px 12px; border-radius: var(--radius-full);
+  letter-spacing: 0.05em;
+}
+.combo-card h4 { margin: 8px 0 6px; }
+.combo-card p { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px; }
+.combo-items { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.combo-item-tag {
+  padding: 3px 10px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem; color: var(--text-secondary);
+}
+.combo-footer { display: flex; align-items: center; justify-content: space-between; }
+.combo-original { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; margin-right: 8px; }
+.combo-price { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+
+/* Chatbot */
+.chatbot-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.chat-log {
+  padding: 20px; min-height: 240px; max-height: 400px;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.chat-bubble { display: flex; gap: 10px; }
+.chat-bubble.user { flex-direction: row-reverse; }
+.chat-avatar { font-size: 1.5rem; flex-shrink: 0; line-height: 1; }
+.chat-text {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem; line-height: 1.5;
+}
+.chat-bubble.ai  .chat-text { background: var(--bg-glass); border: 1px solid var(--border); }
+.chat-bubble.user .chat-text { background: var(--primary); color: #fff; }
+
+/* Typing dots */
+.typing { display: flex; align-items: center; gap: 4px; padding: 14px !important; }
+.typing span {
+  width: 7px; height: 7px; background: var(--text-muted);
+  border-radius: 50%;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+.chat-input-row {
+  display: flex; gap: 10px; padding: 16px;
+  border-top: 1px solid var(--border);
+}
+.chat-input-row .input { flex: 1; }

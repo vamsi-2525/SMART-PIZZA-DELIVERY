@@ -1,0 +1,93 @@
+Common Mandatory Requirements for All AI Capstones
+Frontend (React)
+● React Hooks
+● React Router
+● Axios
+● Context API / Redux
+● Protected Routes
+● Responsive UI
+● Form Validation
+Backend (Spring Boot)
+● Layered Architecture
+● DTO Pattern
+● Global Exception Handling
+● JWT Authentication
+● REST APIs
+● Swagger/OpenAPI
+Database
+● MySQL/PostgreSQL
+● Relationships
+● Query Optimization
+AI Integration (Mandatory)
+Students must implement at least one:
+● OpenAI/Gemini API
+● Recommendation system
+● NLP
+● Prediction engine
+● AI chatbot
+● Sentiment analysis
+
+
+
+
+
+SmartPizza AI – Intelligent Food Ordering & Delivery Optimization
+System
+Project Statement
+Create an AI-enabled pizza delivery ecosystem where customers can place orders, receive AI-based food
+recommendations, and track deliveries in real time while admins manage operations and analytics.
+Core Modules
+Module 1 – Authentication & User Roles
+● Customer/Admin/Delivery roles
+● JWT authentication
+Module 2 – Smart Ordering System
+● Dynamic menu
+● Cart management
+● Coupon engine
+● Smart combo suggestions
+Module 3 – AI Food Recommendation Engine
+● Personalized pizza suggestions
+● Order history analysis
+● Seasonal recommendations
+Module 4 – Delivery Tracking & Optimization
+● Live delivery tracking
+● ETA prediction
+● Route optimization
+Module 5 – Billing & Payments
+● Razorpay/Stripe integration
+● Invoice generation
+● Tax calculation
+Module 6 – Admin Analytics Dashboard
+● Revenue analytics
+● Order heatmaps
+● Delivery performance
+● Customer trends
+Expected Screens
+● Menu Dashboard
+● Cart & Checkout
+● AI Recommended Combos
+Proprietary content. © Great Learning. All Rights Reserved. Unauthorized use or distribution prohibited. 1
+manojnalagarla@gmail.com
+This file is meant for personal use by manojnalagarla@gmail.com only.
+Sharing or publishing the contents in part or full is liable for legal action.
+● Live Delivery Tracking
+● Payment Page
+● Admin Dashboard
+AI Features
+● Food recommendation system
+● ETA prediction
+● Customer behavior analytics
+Rubrics (100 Marks)
+Evaluation Criteria Marks
+React Frontend Design 10
+Component Architecture 10
+REST API Development 15
+Cart & Order Logic 10
+AI Recommendation Engine 10
+Delivery Optimization Logic 10
+Payment Integration 10
+JWT Security 10
+Frontend-Backend Integration 10
+Validation & Error Handling 5
+Deployment & Presentation 5
+Total 100

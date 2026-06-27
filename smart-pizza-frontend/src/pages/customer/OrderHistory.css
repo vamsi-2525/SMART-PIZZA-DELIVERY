@@ -1,0 +1,21 @@
+.orders-page { padding: 40px 0 60px; }
+.orders-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; }
+.orders-header h2 { display:flex; align-items:center; gap:10px; }
+.orders-header p { color:var(--text-muted); font-size:0.9rem; }
+.orders-list { display:flex; flex-direction:column; gap:12px; }
+.order-card {
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 20px 24px; gap:16px; flex-wrap:wrap;
+}
+.order-card-left { flex:1; display:flex; flex-direction:column; gap:8px; }
+.order-id   { font-weight:700; font-size:0.95rem; }
+.order-date { display:flex; align-items:center; gap:4px; font-size:0.8rem; color:var(--text-muted); }
+.order-items-preview { display:flex; flex-wrap:wrap; gap:6px; }
+.order-item-tag {
+  padding:3px 10px; background:var(--bg-glass); border:1px solid var(--border);
+  border-radius:var(--radius-full); font-size:0.75rem; color:var(--text-secondary);
+}
+.order-address { display:flex; align-items:center; gap:4px; font-size:0.8rem; color:var(--text-muted); }
+.order-card-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.order-total { font-size:1.1rem; font-weight:800; color:var(--primary); }
+.order-actions { display:flex; gap:8px; }

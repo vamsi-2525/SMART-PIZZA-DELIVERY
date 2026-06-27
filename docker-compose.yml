@@ -1,0 +1,88 @@
+services:
+  # ── PostgreSQL ──────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: smartpizza-postgres
+    environment:
+      POSTGRES_DB:       smartpizza
+      POSTGRES_USER:     admin
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d smartpizza"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── pgAdmin 4 ───────────────────────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: smartpizza-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL:    admin@smartpizza.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+  # ── Redis ───────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: smartpizza-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # ── Spring Boot Backend ─────────────────────────────────────
+  backend:
+    build:
+      context: ./smart-pizza-backend
+      dockerfile: Dockerfile
+    container_name: smartpizza-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL:      jdbc:postgresql://postgres:5432/smartpizza
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: secret
+      SPRING_DATA_REDIS_HOST:     redis
+      SPRING_DATA_REDIS_PORT:     6379
+      JWT_SECRET:                 ${JWT_SECRET:-SmartPizzaSecret2025!}
+      GEMINI_API_KEY:             ${GEMINI_API_KEY:-your_key_here}
+      RAZORPAY_KEY_ID:            ${RAZORPAY_KEY_ID:-rzp_test_key}
+      RAZORPAY_KEY_SECRET:        ${RAZORPAY_KEY_SECRET:-rzp_secret}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  # ── React Frontend ──────────────────────────────────────────
+  frontend:
+    build:
+      context: ./smart-pizza-frontend
+      dockerfile: Dockerfile
+    container_name: smartpizza-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    environment:
+      VITE_API_URL:           http://localhost:8080/api
+      VITE_WS_URL:            http://localhost:8080/ws
+      VITE_RAZORPAY_KEY_ID:   ${RAZORPAY_KEY_ID:-rzp_test_key}
+
+volumes:
+  pgdata:
+  pgadmin_data:
+  redis_data:

@@ -1,0 +1,26 @@
+.delivery-page { padding: 40px 0 60px; max-width: 840px; }
+.delivery-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:32px; flex-wrap:wrap; gap:16px; }
+.delivery-header h2 { font-size:1.6rem; }
+.delivery-stats { display:flex; gap:24px; }
+.dstat { display:flex; flex-direction:column; align-items:center; }
+.dstat-val { font-size:1.8rem; font-weight:800; font-family:var(--font-main); color:var(--primary); }
+.dstat span:last-child { font-size:0.78rem; color:var(--text-muted); }
+
+.delivery-empty { text-align:center; padding:80px 0; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; gap:12px; }
+.delivery-list { display:flex; flex-direction:column; gap:16px; }
+.delivery-card { overflow:hidden; }
+.delivery-card-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); }
+.delivery-order-id { font-weight:700; font-size:0.95rem; }
+.delivery-time { display:flex; align-items:center; gap:4px; font-size:0.78rem; color:var(--text-muted); margin-top:2px; }
+.delivery-card-body { padding:16px 20px; display:flex; flex-direction:column; gap:12px; }
+.delivery-customer {}
+.delivery-address { display:flex; align-items:flex-start; gap:8px; }
+.delivery-address p { font-size:0.88rem; color:var(--text-secondary); }
+.delivery-items { display:flex; flex-wrap:wrap; gap:6px; }
+.delivery-card-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.delivery-location-tag {
+  padding:8px 20px;
+  background:rgba(0,217,166,0.08);
+  border-top:1px solid rgba(0,217,166,0.2);
+  font-size:0.78rem; color:var(--accent);
+}
